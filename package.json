@@ -1,0 +1,11 @@
+{
+  "name": "launchqa-handoff-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "LAUNCHQA_DEMO_APP_START=1 tsx src/server.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}

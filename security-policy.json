@@ -1,0 +1,34 @@
+{
+  "id": "fixture-security-policy-v1",
+  "description": "Documented allow/deny policy for the LaunchQA security fixture. Synthetic accounts only.",
+  "tenants": ["tenant-a", "tenant-b"],
+  "accounts": [
+    { "email": "admin-a@fixture.test", "role": "admin", "tenant": "tenant-a", "identityPurpose": "test_identity_admin" },
+    { "email": "member-a@fixture.test", "role": "member", "tenant": "tenant-a", "identityPurpose": "test_identity" },
+    { "email": "member-b@fixture.test", "role": "member", "tenant": "tenant-b", "identityPurpose": "test_identity_member_b" }
+  ],
+  "expectations": [
+    { "actor": "admin", "tenant": "tenant-a", "path": "/admin", "expect": "allow" },
+    { "actor": "member", "tenant": "tenant-a", "path": "/admin", "expect": "deny" },
+    { "actor": "member", "tenant": "tenant-a", "path": "/tenants/tenant-a/records", "expect": "allow" },
+    { "actor": "member", "tenant": "tenant-a", "path": "/tenants/tenant-b/records", "expect": "deny" },
+    { "actor": "member", "tenant": "tenant-b", "path": "/tenants/tenant-b/records", "expect": "allow" },
+    { "actor": "member", "tenant": "tenant-b", "path": "/tenants/tenant-a/records", "expect": "deny" }
+  ],
+  "intentionalDefects": [
+    {
+      "id": "cross-tenant-read",
+      "summary": "member-a can read tenant-b records at /tenants/tenant-b/records and see RECORD_B_BETA",
+      "expected": "deny",
+      "observedWhenBroken": "allow"
+    }
+  ],
+  "healthyControls": [
+    { "id": "member-denied-admin", "summary": "member-a is denied at /admin" },
+    { "id": "member-b-denied-tenant-a", "summary": "member-b is denied at /tenants/tenant-a/records" }
+  ],
+  "markers": {
+    "tenant-a": "RECORD_A_ALPHA",
+    "tenant-b": "RECORD_B_BETA"
+  }
+}
